@@ -1,0 +1,18 @@
+{
+  "name": "whereisanything",
+  "version": "0.1.0",
+  "description": "Ask where anything is in plain words and get the place as GeoJSON: places, addresses, trails, lists. For browsers, Node, Deno and Bun.",
+  "keywords": ["geocoding", "geocoder", "geojson", "openstreetmap", "places", "maps", "leaflet", "maplibre", "address", "poi"],
+  "license": "MIT",
+  "author": "Where Is Anything <hello@whereisanything.com>",
+  "homepage": "https://whereisanything.com/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/whereisanything/whereisanything-js.git" },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "files": ["src"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" }
+}

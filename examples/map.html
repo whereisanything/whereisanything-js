@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Is Anything: map example</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{margin:0;font:16px system-ui}form{display:flex;gap:8px;padding:12px}input{flex:1;font:inherit;padding:8px}button{font:inherit}p{margin:0 12px 12px}#map{height:calc(100vh - 110px)}</style>
+<form><input name="q" aria-label="Question" value="Lac d'Annecy"><button>Find</button></form>
+<p role="status"></p>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+  import { whereIs, toGeoJSON } from '../src/index.js'; // on your site: 'https://esm.sh/whereisanything'
+  const map = L.map('map').setView([46, 6], 5);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
+  const status = document.querySelector('p');
+  let shown;
+  document.querySelector('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.textContent = 'Looking…';
+    try {
+      const answer = await whereIs(event.target.q.value);
+      shown?.remove();
+      status.textContent = answer.found ? `${answer.results[0].name} (confidence: ${answer.confidence})` : 'Not found.';
+      if (!answer.found) return;
+      shown = L.geoJSON(toGeoJSON(answer), { onEachFeature: (f, layer) => layer.bindPopup(f.properties.name.replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'))) }).addTo(map);
+      map.fitBounds(shown.getBounds(), { maxZoom: 16 });
+    } catch (error) { status.textContent = error.message; }
+  });
+</script>
