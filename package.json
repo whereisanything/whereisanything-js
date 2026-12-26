@@ -5,7 +5,7 @@
   "keywords": ["geocoding", "geocoder", "geojson", "openstreetmap", "places", "maps", "leaflet", "maplibre", "address", "poi"],
   "license": "MIT",
   "author": "Where Is Anything <hello@whereisanything.com>",
-  "homepage": "https://whereisanything.com/developers",
+  "homepage": "https://whereisanything.com/integrations/javascript",
   "repository": { "type": "git", "url": "git+https://github.com/whereisanything/whereisanything-js.git" },
   "type": "module",
   "main": "./src/index.js",

@@ -42,4 +42,4 @@ A place that does not exist is not an error: `found` is `false`. Everything else
 - Most names answer in under a second. Questions that need the web can take 15 seconds or more; the default timeout is 60 seconds.
 - Show the credit "© OpenStreetMap contributors" with the results.
 
-[API reference](https://whereisanything.com/docs) · [Terms](https://whereisanything.com/terms) · MIT licence
+[Guide](https://whereisanything.com/integrations/javascript) · [API reference](https://whereisanything.com/docs) · [Terms](https://whereisanything.com/terms) · MIT licence
